@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The script for now</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d3122a'/%3E%3Crect x='11' y='5' width='10' height='15' rx='5' fill='%23121013'/%3E%3Cpath d='M7 15a9 9 0 0 0 18 0M16 24v4' stroke='%23121013' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital@0;1&family=Cousine&family=Karantina:wght@700&family=Lalezar&family=Oswald:wght@500;700&family=Rubik:ital,wght@0,400..800;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="hero-text">
+      <h1 class="notranslate" id="title" lang="en" dir="ltr">The script <br>for now</h1>
+      <p class="only" data-t="only">Voice actors only</p>
+      <p id="subtitle"></p>
+      <p id="facts"></p>
+      <form id="gate">
+        <p data-t="gateLead">This script is locked. Open the invite link you were sent, or type the invite code.</p>
+        <label for="invite" data-t="code">Invite code</label>
+        <div class="row">
+          <input id="invite" class="notranslate" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" required>
+          <button class="solid" data-t="open">Open the script</button>
+        </div>
+        <p id="gateError" class="error" role="alert"></p>
+      </form>
+    </div>
+    <svg class="mic" viewBox="0 0 420 520" aria-hidden="true">
+      <defs>
+        <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#4a444b"/><stop offset=".3" stop-color="#2a262b"/><stop offset="1" stop-color="#0c0a0d"/></linearGradient>
+        <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#f6efe0"/><stop offset=".35" stop-color="#b9b0a4"/><stop offset="1" stop-color="#5a5356"/></linearGradient>
+        <pattern id="mesh" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H14M0 0V14" stroke="#0c0a0d" stroke-width="5"/></pattern>
+        <clipPath id="cap"><path d="M116 116a94 94 0 0 1 188 0v118H116z"/></clipPath>
+      </defs>
+      <g fill="none" stroke="#121013" stroke-width="13"><ellipse cx="210" cy="300" rx="150" ry="34"/><ellipse cx="210" cy="410" rx="140" ry="31"/><path d="M61 306 72 412M359 306 348 412"/></g>
+      <g stroke="#121013" stroke-width="5"><path d="m76 318 52 40M344 318l-52 40M88 404l42-34M332 404l-42-34"/></g>
+      <path d="M116 116a94 94 0 0 1 188 0v118H116z" fill="url(#g2)"/>
+      <g clip-path="url(#cap)"><path d="M100 10h220v230H100z" fill="url(#mesh)"/><path d="M236 10h84v230h-84z" fill="#0c0a0d" opacity=".34"/><path d="M146 40c-16 30-18 110-16 190" stroke="#fff" stroke-width="9" opacity=".5" fill="none"/></g>
+      <path d="M106 226h208v26H106z" fill="url(#g2)"/>
+      <path d="M116 252h188v268H116z" fill="url(#g1)"/>
+      <path d="M134 266v196" stroke="#8d858a" stroke-width="5" opacity=".55"/>
+      <circle cx="210" cy="312" r="21" fill="#0c0a0d"/><circle class="lamp" cx="210" cy="312" r="13" fill="#ff4150"/><circle cx="205" cy="307" r="4" fill="#fff" opacity=".85"/>
+      <path d="M182 374h56M182 392h56M182 410h56" stroke="#0c0a0d" stroke-width="7" stroke-linecap="round"/>
+      <path d="M60 296c4 24 70 40 150 40s146-16 150-40" fill="none" stroke="#2d282e" stroke-width="13"/><path d="M70 408c8 22 66 36 140 36s132-14 140-36" fill="none" stroke="#2d282e" stroke-width="13"/>
+    </svg>
+  </div>
+</header>
+
+<nav class="bar" id="bar" hidden>
+  <div class="bar-in">
+    <div class="tabs" id="tabs"></div>
+    <div class="tools">
+      <input id="search" type="search" data-tp="search" data-ta="search" placeholder="Search the script" aria-label="Search the script">
+      <label class="check" id="cueBox"><input id="cues" type="checkbox"><span data-t="cues">Show cues</span></label>
+      <button id="openBooth" data-t="booth">Booth mode</button>
+      <button id="openIdeas"><span data-t="ideas">Ideas</span> <b id="ideaTotal" class="notranslate" hidden></b></button>
+      <button id="openLang"><span data-t="language">Language</span></button>
+    </div>
+    <div class="meter" id="meter" hidden><i></i><span></span></div>
+  </div>
+</nav>
+
+<main id="list" hidden></main>
+
+<footer>
+  <p data-t="fan">Unofficial fan project. Not affiliated with or endorsed by Marvel or Disney.</p>
+  <button id="footLang" class="quiet" data-t="language">Language</button>
+</footer>
+
+<dialog id="booth" aria-labelledby="boothOf">
+  <div class="booth-top"><span id="boothOf"></span><button class="quiet" data-close data-t="close">Close</button></div>
+  <div class="booth-mid" id="boothLine"></div>
+  <div class="booth-end"><button id="boothPrev" data-t="prev">Back</button><button id="boothDone" class="solid" autofocus data-t="doneNext">Recorded, next</button><button id="boothNext" data-t="next">Next</button></div>
+</dialog>
+
+<dialog id="ideas" class="sheet" aria-labelledby="ideasTitle">
+  <div class="sheet-top"><h2 id="ideasTitle"></h2><button class="quiet" data-close data-t="close">Close</button></div>
+  <blockquote id="ideasLine"></blockquote>
+  <div id="ideasList"></div>
+  <button id="ideasRefresh" class="quiet" data-t="refresh">Refresh</button>
+  <form id="ideaForm">
+    <h3 data-t="addIdea">Add an idea</h3>
+    <label for="ideaText" data-t="idea">Your idea</label>
+    <textarea id="ideaText" class="notranslate" rows="4" maxlength="1500" required data-tp="ideaHint"></textarea>
+    <div class="pair">
+      <div><label for="ideaName" data-t="name">Your name</label><input id="ideaName" class="notranslate" maxlength="40" autocomplete="nickname" required></div>
+      <div><label for="ideaPart" data-t="part">The part you’re playing</label><select id="ideaPart"></select></div>
+    </div>
+    <div class="row"><button class="solid" data-t="send">Continue on GitHub</button><button type="button" id="ideaCopy" data-t="copy">Copy to send yourself</button></div>
+    <p class="note" id="ideaNote" role="status" data-t="sendNote"></p>
+  </form>
+</dialog>
+
+<dialog id="lang" class="sheet" aria-labelledby="langTitle">
+  <div class="sheet-top"><h2 id="langTitle" data-t="langTitle">Choose a language</h2><button class="quiet" data-close data-t="close">Close</button></div>
+  <h3 data-t="langFull">Full translation</h3>
+  <div class="langs notranslate" id="langMain"></div>
+  <h3 data-t="langAuto">Automatic translation</h3>
+  <p class="note" data-t="langNote"></p>
+  <input id="langSearch" class="notranslate" type="search">
+  <div class="langs notranslate" id="langRest"></div>
+</dialog>
+
+<dialog id="code" class="small" aria-labelledby="codeLabel">
+  <form id="codeForm">
+    <label id="codeLabel" for="codeInput" data-t="adminAsk">Code</label>
+    <input id="codeInput" class="notranslate" type="password" inputmode="numeric" autocomplete="off" required>
+    <p id="codeError" class="error" role="alert"></p>
+    <div class="row"><button class="solid" data-t="enter">Enter</button><button type="button" data-close data-t="close">Close</button></div>
+  </form>
+</dialog>
+
+<dialog id="editor" class="sheet" aria-labelledby="editorTitle">
+  <form id="editForm">
+    <div class="sheet-top"><h2 id="editorTitle"></h2><button type="button" class="quiet" data-close data-t="close">Close</button></div>
+    <label for="eType" data-t="type">What is it?</label>
+    <select id="eType"><option value="line" data-t="tLine">Line</option><option value="scene" data-t="tScene">Stage direction</option><option value="song" data-t="tSong">Song</option></select>
+    <div class="only-line"><label for="eWho" data-t="who">Who says it?</label><input id="eWho" class="notranslate" list="people" maxlength="40" dir="auto"><datalist id="people"></datalist></div>
+    <fieldset><legend data-t="words">The words</legend>
+      <label for="xEn" data-t="inEn">English</label><textarea id="xEn" class="notranslate" rows="3" dir="ltr"></textarea>
+      <label for="xHe" data-t="inHe">Hebrew</label><textarea id="xHe" class="notranslate" rows="2" dir="rtl"></textarea>
+      <label for="xAr" data-t="inAr">Arabic</label><textarea id="xAr" class="notranslate" rows="2" dir="rtl"></textarea>
+    </fieldset>
+    <fieldset class="only-line"><legend data-t="tone">How to say it</legend>
+      <label for="pEn" data-t="inEn">English</label><textarea id="pEn" class="notranslate" rows="2" dir="ltr"></textarea>
+      <label for="pHe" data-t="inHe">Hebrew</label><textarea id="pHe" class="notranslate" rows="2" dir="rtl"></textarea>
+      <label for="pAr" data-t="inAr">Arabic</label><textarea id="pAr" class="notranslate" rows="2" dir="rtl"></textarea>
+    </fieldset>
+    <p id="editError" class="error" role="alert"></p>
+    <button class="solid" data-t="save">Save</button>
+  </form>
+</dialog>
+
+<dialog id="publish" class="sheet" aria-labelledby="pubTitle">
+  <div class="sheet-top"><h2 id="pubTitle" data-t="pubTitle">Publish your changes</h2><button class="quiet" data-close data-t="close">Close</button></div>
+  <ol><li data-t="pub1"></li><li data-t="pub2"></li><li data-t="pub3"></li></ol>
+  <button id="pubGo" class="solid" data-t="pubGo">Copy and open GitHub</button>
+  <p id="pubNote" class="note" role="status"></p>
+</dialog>
+
+<div id="adminBar" hidden><b data-t="admin">Editing</b><span id="adminCount"></span><button id="adminUndo" data-t="undo">Undo</button><button id="adminPublish" class="solid" data-t="publish">Publish</button><button id="adminExit" class="quiet" data-t="exit">Stop editing</button></div>
+<div id="toast" role="status"></div>
+<div id="gt"></div>
+<noscript>This page needs JavaScript to unlock the script.</noscript>
+
+<script src="text.js"></script>
+<script src="languages.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
