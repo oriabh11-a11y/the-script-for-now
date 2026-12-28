@@ -23,11 +23,8 @@ const RTL = ['he', 'ar', 'fa', 'fa-AF', 'ur', 'ps', 'sd', 'ug', 'yi', 'dv', 'ckb
 const COLOURS = { Deadpool: '#ff4b59', 'Blind Al': '#8db6f0', Wolverine: '#f4c734', 'TVA Shadow Protocol': '#ff8d36' };
 const SPARE = ['#7fd6a4', '#d9a2ff', '#6fdbe0', '#ffa7c4', '#c9d65a'];
 
-let lang = store.get('lang', null);
-if (!lang) {
-  const first = (navigator.language || 'en').toLowerCase();
-  lang = first.startsWith('he') || first.startsWith('iw') ? 'he' : first.startsWith('ar') ? 'ar' : 'en';
-}
+const lang = store.get('lang', 'en');  // English until someone picks another language.
+
 const auto = !(lang in FULL);          // Google translates the English page
 const words = TEXT[auto ? 'en' : lang];
 const t = (key, vars = {}) => words[key].replace(/\{(\w+)\}/g, (_, k) => vars[k]);
